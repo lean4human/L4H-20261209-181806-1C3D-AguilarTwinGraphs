@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181806-1C3D-AguilarTwinGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $n\\ge 7$ there exists a simple graph $G$ on $n$ vertices whose Laplacian has simple spectrum and whose number of unordered twin pairs is exactly $\\lfloor(n-1)/2\\rfloor$.",
+          "title": "Aguilar’s twin graph conjecture",
+          "value": "The conjecture asks whether the extremal number of twin pairs is attained at every order $n\\ge 7$ while the Laplacian retains a simple spectrum."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n\\ge 7$，都存在一个有 $n$ 个顶点的简单图 $G$，使得其拉普拉斯矩阵具有单谱，且无序孪生对的数量恰为 $\\lfloor(n-1)/2\\rfloor$。",
+          "title": "Aguilar 的孪生图猜想",
+          "value": "猜想询问每个 $n\\ge 7$ 的阶数能否同时实现拉普拉斯单谱和孪生对数的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Cesar O. Aguilar"
+        ],
+        "locator": "Section III, Definition III.1 and the immediately following conjecture, printed p. 5 (PDF p. 5), left column.",
+        "path": "README.md",
+        "prior_credit": "Aguilar posed the all-orders conjecture, gave the upper bound in Lemma III.1, and reported numerical counts at orders 7 through 10. The cited TrureTuring declaration supplies a formal witness at every order at least seven.",
+        "revision": "9ddbb6695d7b32790b7ad49252e05dae916ce07f",
+        "sha256": "9a6dc52f82f09bbb5c9c938fa0a19f917a3b941da62721f04b0469b7aeb8e4bc"
+      },
+      "state": "preparing",
+      "target_digest": "3a216eb96a2adb94b02b4a719f60a5e0e99106dc935b9e611f4f243eec6e68c2"
+    }
+  }
 }
