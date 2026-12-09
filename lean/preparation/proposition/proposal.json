@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every integer $n\\ge 7$ there exists a simple graph $G$ on $n$ vertices",
+      "id": "order-and-witness",
+      "lean_fragment": "∀ n : ℕ, 7 ≤ n →\n    ∃ G : SimpleGraph (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices $u$ and $v$ form a twin pair if $u\\ne v$ and $N_G(u)\\setminus\\{v\\}=N_G(v)\\setminus\\{u\\}$, where $N_G(u)$ is the neighbor set of $u$. The two vertices may be adjacent or nonadjacent.",
+      "id": "unordered-twin-pair",
+      "lean_fragment": "∃ a b : Fin m → V,\n    (∀ i, a i ≠ b i ∧ G.neighborSet (a i) \\ {b i} = G.neighborSet (b i) \\ {a i})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Laplacian is $L(G)=D(G)-A(G)$, where $D(G)$ is the diagonal degree matrix and $A(G)$ is the adjacency matrix. Simple spectrum means that each eigenvalue has algebraic multiplicity one.",
+      "id": "simple-laplacian-spectrum",
+      "lean_fragment": "(G.lapMatrix ℝ).charpoly.Splits ∧\n      (G.lapMatrix ℝ).charpoly.roots.Nodup",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose number of unordered twin pairs is exactly $\\lfloor(n-1)/2\\rfloor$.",
+      "id": "attains-twin-pair-count",
+      "lean_fragment": "AguilarTwinGraph.TwinPairFamily G ((n - 1) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose number of unordered twin pairs is exactly $\\lfloor(n-1)/2\\rfloor$.",
+      "id": "no-extra-twin-pairs",
+      "lean_fragment": "∀ m : ℕ, AguilarTwinGraph.TwinPairFamily G m → m ≤ (n - 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under this condition distinct twin pairs are vertex-disjoint.",
+      "id": "disjointness-in-simple-spectrum",
+      "lean_fragment": "Pairwise (fun i j => Disjoint ({a i, b i} : Set V) {a j, b j})",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ddbb6695d7b32790b7ad49252e05dae916ce07f",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the exact count using an attained disjoint family and an upper bound on every such family in the same graph. Simple Laplacian spectrum makes this equivalent to counting all unordered twin pairs.",
+      "credit": "Cesar O. Aguilar posed the conjecture in Section III of arXiv:1911.06398v1 and reported finite counts. TrureTuring supplies the later all-orders formal witness in the fixed aguilar_twin_graph_exists declaration.",
+      "motivation": "Twin pairs impose structural constraints on Laplacian control. Aguilar asks whether the largest possible twin-pair count is compatible with simple spectrum at every order from seven onward.",
+      "statement": "Prove that for every integer $n\\ge 7$ there exists a simple graph $G$ on $n$ vertices whose Laplacian has simple spectrum and whose number of unordered twin pairs is exactly $\\lfloor(n-1)/2\\rfloor$.",
+      "title": "Aguilar’s twin graph conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 要求同一图中有达到上界的不交孪生对族，且任意这样的族都不超过上界。单谱排除不同孪生对重叠，因此这两项合起来给出全部无序孪生对的精确数量。",
+      "credit": "Cesar O. Aguilar 在 arXiv:1911.06398v1 第 III 节提出该猜想并报告有限阶数的数值计数。TrureTuring 的固定声明 aguilar_twin_graph_exists 给出覆盖全部所问阶数的形式化见证。",
+      "motivation": "孪生顶点对会约束拉普拉斯系统的可控性。Aguilar 询问从七阶起，是否每个阶数都能同时达到孪生对数上界并保持拉普拉斯单谱。",
+      "statement": "证明对每个整数 $n\\ge 7$，都存在一个有 $n$ 个顶点的简单图 $G$，使得其拉普拉斯矩阵具有单谱，且无序孪生对的数量恰为 $\\lfloor(n-1)/2\\rfloor$。",
+      "title": "Aguilar 的孪生图猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181806-1C3D-AguilarTwinGraphs",
+  "review_scope": {
+    "boundary_cases": "Order seven is included. Both parities are covered, with even order 2k giving k − 1 pairs and odd order 2k + 1 giving k pairs. Adjacent and nonadjacent pairs are both allowed.",
+    "correspondence": {
+      "conclusion": "The same witness realizes a family of size floor((n − 1)/2) and bounds every disjoint twin family by that size, giving precisely the source count.",
+      "correspondence": "Fin n labels the vertex set. A real symmetric Laplacian has a split characteristic polynomial, and roots.Nodup requires simple spectrum. The overlap obstruction in Lemma III.1 makes counting disjoint families equivalent to counting all unordered twin pairs.",
+      "definitions": "Section III defines twins via exterior neighborhoods. Section II-A uses degree minus adjacency and defines simple spectrum by algebraic multiplicity one.",
+      "hypotheses": "An arbitrary natural n satisfying 7 ≤ n is the input. The existential witness must be an n-vertex simple graph with simple Laplacian spectrum.",
+      "reviewer": "site-review-XXmvu_qiTzB6aF1wl8AmqUuu0AUx__nkaXu_6Ev7hx0",
+      "scope": "This is the all-orders existence assertion from seven onward. The numerical enumeration and separate adjacency and signless-Laplacian strong-uncontrollability questions lie outside the target.",
+      "source_statement": "Section III, Definition III.1 and its immediately following conjecture, printed and PDF page 5 of arXiv:1911.06398v1, ask for a twin graph at every order at least seven."
+    },
+    "dependencies": "The frozen target imports Mathlib. The interpretation uses Section II-A and the twin-pair overlap argument in Lemma III.1. The later TrureTuring proof is a separate reference.",
+    "domains": "The order n and family sizes m are natural numbers. The witness is a finite undirected simple graph on Fin n, and its Laplacian is over the real numbers.",
+    "nonvacuity": "Aguilar reports positive counts at orders seven through ten and displays an example at order eleven. The target reaches all orders from seven and requires actual witnesses.",
+    "preparer": "site-publication-9ddbb6695d7b32790b7ad49252e05dae916ce07f",
+    "reviewer": "site-review-XXmvu_qiTzB6aF1wl8AmqUuu0AUx__nkaXu_6Ev7hx0",
+    "source_sha256": "9a6dc52f82f09bbb5c9c938fa0a19f917a3b941da62721f04b0469b7aeb8e4bc",
+    "target_digest": "3a216eb96a2adb94b02b4a719f60a5e0e99106dc935b9e611f4f243eec6e68c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cesar O. Aguilar"
+    ],
+    "locator": "Section III, Definition III.1 and the immediately following conjecture, printed p. 5 (PDF p. 5), left column.",
+    "path": "README.md",
+    "prior_credit": "Aguilar posed the all-orders conjecture, gave the upper bound in Lemma III.1, and reported numerical counts at orders 7 through 10. The cited TrureTuring declaration supplies a formal witness at every order at least seven.",
+    "revision": "9ddbb6695d7b32790b7ad49252e05dae916ce07f",
+    "sha256": "9a6dc52f82f09bbb5c9c938fa0a19f917a3b941da62721f04b0469b7aeb8e4bc"
+  },
+  "source_digest": "9a6dc52f82f09bbb5c9c938fa0a19f917a3b941da62721f04b0469b7aeb8e4bc",
+  "sources": {
+    "README.md": {
+      "sha256": "9a6dc52f82f09bbb5c9c938fa0a19f917a3b941da62721f04b0469b7aeb8e4bc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef AguilarTwinGraph.TwinPairFamily {V : Type*} (G : SimpleGraph V) (m : ℕ) : Prop :=\n  ∃ a b : Fin m → V,\n    (∀ i, a i ≠ b i ∧ G.neighborSet (a i) \\ {b i} = G.neighborSet (b i) \\ {a i}) ∧\n    Pairwise (fun i j => Disjoint ({a i, b i} : Set V) {a j, b j})\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ n : ℕ, 7 ≤ n →\n    ∃ G : SimpleGraph (Fin n),\n      (G.lapMatrix ℝ).charpoly.Splits ∧\n      (G.lapMatrix ℝ).charpoly.roots.Nodup ∧\n      AguilarTwinGraph.TwinPairFamily G ((n - 1) / 2) ∧\n      ∀ m : ℕ, AguilarTwinGraph.TwinPairFamily G m → m ≤ (n - 1) / 2\n",
+    "state": "preparing",
+    "target_digest": "3a216eb96a2adb94b02b4a719f60a5e0e99106dc935b9e611f4f243eec6e68c2"
+  },
+  "target_id": "proposition"
+}
