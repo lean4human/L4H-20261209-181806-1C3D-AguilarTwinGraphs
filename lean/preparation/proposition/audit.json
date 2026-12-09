@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The implication includes order seven and all higher orders of both parities. Orders below seven lie outside its antecedent.",
+      "clause": "order-and-witness",
+      "conclusion": "The existential graph has the same order as the universally quantified n, and all subsequent conditions concern that single graph.",
+      "definitions": "Fin n labels the vertices of an arbitrary n-vertex graph up to relabeling, and SimpleGraph gives an undirected loopless graph.",
+      "dependencies": "The proof obligation uses Mathlib types ℕ, Fin and SimpleGraph and the invariance of the graph predicates under relabeling.",
+      "hypotheses": "The order hypothesis is 7 ≤ n. Every integer satisfying it corresponds to a natural number of that order.",
+      "nonvacuity": "The admissible order seven has twelve reported witnesses in the paper. The quantifier also reaches arbitrarily large finite orders.",
+      "quantifiers": "The outer quantifier ranges over every eligible order, and one graph witness may depend on each chosen order.",
+      "scope_and_credit": "Cesar O. Aguilar posed the all-orders conjecture immediately after Definition III.1 in the 2019 v1 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An adjacent pair loses its mutual adjacency from the two neighborhoods under test. A nonadjacent pair has no such neighbor to remove.",
+      "clause": "unordered-twin-pair",
+      "conclusion": "Each indexed pair satisfies the source twin relation. Swapping its two endpoints preserves the relation and the represented pair.",
+      "definitions": "The equation uses neighbors outside the other endpoint. Its symmetric two-element set is the underlying unordered twin pair.",
+      "dependencies": "Mathlib neighborSet and singleton set difference implement the opening definition of Section III directly.",
+      "hypotheses": "The graph is simple and the two endpoints are distinct. The test on the remaining neighbors allows either status of the edge between them.",
+      "nonvacuity": "Figure 2 gives examples with twin pairs. Distinctness prevents counting a vertex as a pair with itself.",
+      "quantifiers": "The inequality and neighborhood equality are checked at every index of the family, with endpoints selected for each index.",
+      "scope_and_credit": "Aguilar states the twin relation at the start of Section III. It applies to twin graphs independently of the control-theoretic conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is included in the root condition. The sign convention used in the introduction preserves algebraic multiplicities by negating the eigenvalues.",
+      "clause": "simple-laplacian-spectrum",
+      "conclusion": "All the characteristic roots occur and are distinct, as required by simple Laplacian spectrum in Definition III.1.",
+      "definitions": "Mathlib lapMatrix over the reals is degree minus adjacency. Splits and roots.Nodup encode algebraic multiplicity one for the characteristic roots.",
+      "dependencies": "Section II-A supplies the definitions. The correspondence uses symmetry of the real Laplacian and algebraic multiplicity via its characteristic polynomial.",
+      "hypotheses": "The witness graph is finite, simple and undirected. Its real Laplacian is symmetric, which accounts for the real splitting condition.",
+      "nonvacuity": "The reported graphs in Figure 2 have simple Laplacian spectrum, so this condition is realized within the stated order range.",
+      "quantifiers": "The spectrum obligations apply to the whole Laplacian of the chosen graph at each order and hence to each of its eigenvalues.",
+      "scope_and_credit": "The simple-spectrum requirement belongs to Aguilar’s definition of a twin graph. The text follows the sign convention of Section II-A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 7 the size is three. At odd order 2k + 1 it is k, and at even order 2k it is k - 1.",
+      "clause": "attains-twin-pair-count",
+      "conclusion": "A family of the requested size supplies at least that many different unordered pairs. The next obligation supplies the matching upper bound.",
+      "definitions": "Natural subtraction equals ordinary subtraction here, and natural division by two gives the floor of (n - 1)/2.",
+      "dependencies": "Fin indexing, the distinct-endpoint test and Pairwise Disjoint ensure that no two indices count the same two-element set.",
+      "hypotheses": "The witnesses for the family satisfy both the twin relation and pairwise disjointness, within the same simple-spectrum graph.",
+      "nonvacuity": "The paper gives an eight-vertex graph with three disjoint twin pairs and an eleven-vertex graph with five.",
+      "quantifiers": "For the same graph chosen at each eligible n, the target requires a family indexed by Fin ((n - 1) / 2).",
+      "scope_and_credit": "This is the attainment part of Definition III.1 and the all-orders existence conjecture. The finite examples are Aguilar’s.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family of size zero obeys the bound. The cap applies to both parity cases and would exclude any extra pair beyond the attained size.",
+      "clause": "no-extra-twin-pairs",
+      "conclusion": "Bounding every such family and exhibiting one of the bound size is equivalent to the exact total number of unordered twin pairs.",
+      "definitions": "A family size is its finite index cardinality. Since all distinct twin pairs are disjoint, all unordered pairs can be indexed together.",
+      "dependencies": "The conversion to a bound on all unordered pairs uses the three-cycle obstruction in Lemma III.1 and finiteness of the vertex set.",
+      "hypotheses": "The graph is finite and has simple Laplacian spectrum, so the paper’s overlapping-pair argument applies to the twin relation.",
+      "nonvacuity": "The universal bound is checked on a graph already providing a family of the required size, so it determines a realized maximum.",
+      "quantifiers": "The universal quantifier covers every natural m admitting a disjoint twin family in this same witness graph.",
+      "scope_and_credit": "Aguilar gives the parity upper bounds in Lemma III.1. The conjecture asks for attainment of the bound at every order in scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Families with zero or one pair satisfy Pairwise without comparison. Two indices cannot duplicate a pair, even with reversed endpoints.",
+      "clause": "disjointness-in-simple-spectrum",
+      "conclusion": "All unordered twin pairs in the graph can be represented at once by a pairwise disjoint family, so the encoding preserves the count.",
+      "definitions": "For each i, the set of the two selected endpoints lies in the common vertex type and represents a single unordered twin pair.",
+      "dependencies": "The overlap step uses the argument of Lemma III.1. Lean represents the resulting condition directly by Pairwise and Disjoint.",
+      "hypotheses": "Two distinct twin pairs with a common vertex would induce a three-cycle automorphism. Simple Laplacian spectrum excludes it as in Lemma III.1.",
+      "nonvacuity": "The displayed examples in Figure 2 contain several distinct twin pairs, so disjointness is compatible with positive attained counts.",
+      "quantifiers": "Pairwise compares all distinct indices and requires the corresponding two-element vertex sets to have empty intersection.",
+      "scope_and_credit": "The disjointness property follows from Aguilar’s spectral argument. It is implicit in the source count for a graph with simple spectrum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "097e6ec76ab6b13704050b99647a3732d840f471270dd21797873920033849e3",
+  "repository": "lean4human/L4H-20261209-181806-1C3D-AguilarTwinGraphs",
+  "reviewer_operation": "site-review-XXmvu_qiTzB6aF1wl8AmqUuu0AUx__nkaXu_6Ev7hx0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the outer quantifier and witness, the unordered twin relation, simple Laplacian spectrum, attainment of the specified count, the upper bound in the witness and the equivalence between disjoint families and all unordered pairs. Section III Definition III.1 and its following conjecture supply the complete existence claim. Section II-A and Lemma III.1 justify the spectral and counting conventions. The finite enumerations and the two separate strong-uncontrollability questions impose no further obligations on this target.",
+  "source_digest": "9a6dc52f82f09bbb5c9c938fa0a19f917a3b941da62721f04b0469b7aeb8e4bc",
+  "target_id": "proposition"
+}
