@@ -24,6 +24,30 @@
           "value": "猜想询问每个 $n\\ge 7$ 的阶数能否同时实现拉普拉斯单谱和孪生对数的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Order seven is included. Both parities are covered, with even order 2k giving k − 1 pairs and odd order 2k + 1 giving k pairs. Adjacent and nonadjacent pairs are both allowed.",
+        "correspondence": {
+          "conclusion": "The same witness realizes a family of size floor((n − 1)/2) and bounds every disjoint twin family by that size, giving precisely the source count.",
+          "correspondence": "Fin n labels the vertex set. A real symmetric Laplacian has a split characteristic polynomial, and roots.Nodup requires simple spectrum. The overlap obstruction in Lemma III.1 makes counting disjoint families equivalent to counting all unordered twin pairs.",
+          "definitions": "Section III defines twins via exterior neighborhoods. Section II-A uses degree minus adjacency and defines simple spectrum by algebraic multiplicity one.",
+          "hypotheses": "An arbitrary natural n satisfying 7 ≤ n is the input. The existential witness must be an n-vertex simple graph with simple Laplacian spectrum.",
+          "reviewer": "site-review-XXmvu_qiTzB6aF1wl8AmqUuu0AUx__nkaXu_6Ev7hx0",
+          "scope": "This is the all-orders existence assertion from seven onward. The numerical enumeration and separate adjacency and signless-Laplacian strong-uncontrollability questions lie outside the target.",
+          "source_statement": "Section III, Definition III.1 and its immediately following conjecture, printed and PDF page 5 of arXiv:1911.06398v1, ask for a twin graph at every order at least seven."
+        },
+        "dependencies": "The frozen target imports Mathlib. The interpretation uses Section II-A and the twin-pair overlap argument in Lemma III.1. The later TrureTuring proof is a separate reference.",
+        "domains": "The order n and family sizes m are natural numbers. The witness is a finite undirected simple graph on Fin n, and its Laplacian is over the real numbers.",
+        "evidence": {
+          "audit_sha256": "b700baeb00969776518622221c85e7a2dd22f09af8e1126c65613c9b71f7a55e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "097e6ec76ab6b13704050b99647a3732d840f471270dd21797873920033849e3"
+        },
+        "nonvacuity": "Aguilar reports positive counts at orders seven through ten and displays an example at order eleven. The target reaches all orders from seven and requires actual witnesses.",
+        "preparer": "site-publication-9ddbb6695d7b32790b7ad49252e05dae916ce07f",
+        "reviewer": "site-review-XXmvu_qiTzB6aF1wl8AmqUuu0AUx__nkaXu_6Ev7hx0",
+        "source_sha256": "9a6dc52f82f09bbb5c9c938fa0a19f917a3b941da62721f04b0469b7aeb8e4bc",
+        "target_digest": "3a216eb96a2adb94b02b4a719f60a5e0e99106dc935b9e611f4f243eec6e68c2"
+      },
       "source": {
         "authors": [
           "Cesar O. Aguilar"
@@ -34,7 +58,7 @@
         "revision": "9ddbb6695d7b32790b7ad49252e05dae916ce07f",
         "sha256": "9a6dc52f82f09bbb5c9c938fa0a19f917a3b941da62721f04b0469b7aeb8e4bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a216eb96a2adb94b02b4a719f60a5e0e99106dc935b9e611f4f243eec6e68c2"
     }
   }
